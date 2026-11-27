@@ -1,0 +1,45 @@
+/*
+ * Brand theme. Rebrand by changing these tokens and adding the brand's font.
+ *
+ * Font: put the customer's typeface into public/fonts/ and uncomment the
+ * @font-face below. Use the brand's own web font files (design system, client
+ * project) - and check the licence before committing them to a repository.
+ * With a variable font that has a width axis, --display-stretch widens
+ * headlines (e.g. 130% for an "extended" cut); otherwise leave it at 100%.
+ */
+
+/*
+@font-face {
+  font-family: 'Brand Sans';
+  src: url('/fonts/BrandSans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 100% 130%;
+  font-display: swap;
+}
+*/
+
+:root {
+  --font-sans: 'Brand Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+  --display-stretch: 100%;
+
+  --bg: #0a0a0b;
+  --card: #151517;
+  --card-2: #1b1b1e;
+  --line: #26262a;
+  --text: #f3f2ef;
+  --muted: #9a9a9f;
+  --faint: #66666b;
+
+  --accent: #c9a46a;
+  --accent-2: #e2c48f;
+  --accent-soft: rgba(201, 164, 106, 0.08);
+  --accent-line: rgba(201, 164, 106, 0.4);
+  --danger: #e0242c;
+  --success: #4cc38a;
+
+  --button-bg: linear-gradient(180deg, #e9e6df, #c9c5bc);
+  --button-text: #111;
+  --stage-glow: #1d1a15;
+  --radius: 16px;
+}

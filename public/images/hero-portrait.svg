@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#26241f"/>
+      <stop offset="1" stop-color="#0c0c0d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#g)"/>
+  <rect x="48" y="60" width="1104" height="1380" fill="none" stroke="#c9a46a" stroke-opacity="0.35" stroke-width="3" stroke-dasharray="18 14"/>
+  <g fill="none" stroke="#c9a46a" stroke-opacity="0.6" stroke-width="4" transform="translate(560 640)">
+    <rect x="0" y="0" width="80" height="60" rx="8"/><circle cx="40" cy="30" r="14"/><path d="M26 0 L32 -10 H48 L54 0"/>
+  </g>
+  <text x="50%" y="760" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="46" fill="#e6e4df">Hero · studio shot, dark background</text>
+  <text x="50%" y="820" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="27" fill="#9a9a9f">4:5 portrait · replace with the brand's official photography</text>
+</svg>
