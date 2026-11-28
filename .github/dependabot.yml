@@ -1,0 +1,46 @@
+# Dependabot keeps this repository's dependencies current:
+#
+#   * npm            - React, Vite, TypeScript and Prettier
+#   * github-actions - every action pinned in .github/workflows, each to an
+#                      exact release tag, including the building blocks of the
+#                      Salesforce DevOps Starter Kit
+#
+# Updates are grouped into one pull request per ecosystem; the CI workflow is
+# the check before merging.
+
+version: 2
+updates:
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'monthly'
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: 'chore(deps)'
+      prefix-development: 'chore(deps-dev)'
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+    groups:
+      dependencies:
+        applies-to: version-updates
+        patterns:
+          - '*'
+
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+      time: '05:00'
+      timezone: 'Europe/Berlin'
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: 'chore(deps)'
+    cooldown:
+      default-days: 3
+    groups:
+      actions:
+        applies-to: version-updates
+        patterns:
+          - '*'
