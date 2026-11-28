@@ -55,6 +55,10 @@ The tablet and web layouts share the class `wide` in [src/styles.css](src/styles
 | A phone or tablet in hand           | `npm run dev` in the same network, or a host: the exported file does not run on phones, which open local HTML files without scripts.                                                                                         |
 | Everyone, for neutral material only | GitHub Pages, as this repository does. A prototype in a customer's brand stays private.                                                                                                                                      |
 
+## Record a demo video
+
+[demo/](demo/README.md) holds a storyboard for the [🎬 Demo Designer](https://github.com/svierk/salesforce-skills/tree/main/plugins/demo-designer): a 16:9 pitch walkthrough with captions, cards, subtitles and chapter marks along the main click path, ending with the device switch. Deep links, `?device=` and the scripted data make every take repeatable.
+
 Images the app builds at runtime go through `asset()` in [src/asset.ts](src/asset.ts), so the export can embed them - use it for every new file in `public/`.
 
 ## Make it yours
@@ -78,6 +82,7 @@ src/
   App.tsx       desktop header bar with the device switch, device frames, panel
 scripts/        placeholders.mjs · export.mjs (single-file export)
 checks/         flow.json - the main click path for the Prototype Pilot's check script
+demo/           storyboard.mjs - a demo video with the Demo Designer
 ```
 
 ## Layout rules that save a round of screenshots
