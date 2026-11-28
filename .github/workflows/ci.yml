@@ -1,6 +1,6 @@
 name: CI
 
-# Checks formatting, types and the production build on every change.
+# Checks formatting, types, the production build and the single-file export on every change.
 
 on:
   push:
@@ -30,5 +30,5 @@ jobs:
         run: npm ci
       - name: Check Formatting
         run: npm run prettier:verify
-      - name: Build
-        run: npm run build
+      - name: Build and Export
+        run: npm run export

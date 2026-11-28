@@ -1,3 +1,4 @@
+import { asset } from '../asset';
 import type { Device } from '../store';
 
 /**
@@ -24,7 +25,7 @@ export const brand = {
   webHost: 'my.meridian-aero.example'
 };
 
-const img = (file: string) => `${import.meta.env.BASE_URL}images/${file}`;
+const img = (file: string) => asset(`images/${file}`);
 
 /**
  * Image slots. The starter ships labelled placeholders - replace them with the

@@ -14,6 +14,7 @@
     "dev": "vite --host",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host",
+    "export": "npm run build && node scripts/export.mjs",
     "typecheck": "tsc -b",
     "placeholders": "node scripts/placeholders.mjs",
     "prettier": "prettier --write \"**/*.{ts,tsx,css,html,json,md,mjs,yml}\"",
