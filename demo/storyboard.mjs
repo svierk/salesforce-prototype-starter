@@ -7,7 +7,7 @@
 //   node storyboard.mjs                  all scenes, then render
 //   node storyboard.mjs advisor          one scene again, the others from out/
 //   node storyboard.mjs --from advisor   a scene and everything after it
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import {
   launch,
   stage,
@@ -204,8 +204,7 @@ const takes = {
         await inDevice(/90 minutes/).waitFor({ timeout: 10000 });
         await d.hold(2600);
         await d.click(d.page.getByRole('button', { name: 'Back' }));
-        // the link sits below the tab bar inside the app's own scroller - scroll there first
-        await d.scrollToElement(d.page.getByRole('button', { name: /My requests/ }), { offset: 260, ms: 1000 });
+        // below the tab bar inside the app's own scroller - click() (demo-kit 0.6+) scrolls it free
         await d.click(d.page.getByRole('button', { name: /My requests/ }));
         await d.caption('The status of the request in real time', { badge: '5/5' });
         await d.hold(800);
@@ -225,7 +224,7 @@ const takes = {
       app,
       'devices',
       async (d) => {
-        await d.caption(null);
+        await d.caption(null); // the switch sits under the top caption band
         await d.click(d.page.getByRole('tab', { name: /Tablet/ }));
         await d.moveTo(760, 560, 900); // off the caption, which sits over the switch
         await d.caption('The same app on a tablet - with a layout of its own');
@@ -279,8 +278,13 @@ for (const [name, take] of Object.entries(takes)) {
 }
 await browser.close();
 
-const video = await render(scenes, 'out/walkthrough.mp4');
+// each version next to the last one, never over it - VERSION=v2 node storyboard.mjs
+const version = process.env.VERSION ?? 'v1';
+mkdirSync(`out/${version}`, { recursive: true });
+const video = await render(scenes, `out/${version}/walkthrough.mp4`);
+// scene starts in the joined video - the talk track's time marks come from here
+writeFileSync(`out/${version}/timeline.json`, JSON.stringify(video.timeline, null, 2));
 console.log(`${video.file} · ${video.duration.toFixed(1)} s`);
 console.log(video.chapters.join('\n'));
-await contactSheet(video.file, 'out/sheet.png', { duration: video.duration, every: 4 });
+await contactSheet(video.file, `out/${version}/sheet.png`, { duration: video.duration, every: 4 });
 console.log(await smoothness(video.file));

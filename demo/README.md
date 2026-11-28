@@ -17,16 +17,19 @@ After a rebrand, change the labels, captions and card data in the storyboard alo
 
 ## Record it
 
-The Demo Designer's library and card template are copied in, not versioned here. A Chrome window opens while recording and must stay visible; frames and takes stay in a temporary folder.
+The Demo Designer's library and card template are copied in, not versioned here - from version 0.7 on; 0.6 refuses to click the device switch under the top caption band. A Chrome window opens while recording and must stay visible; frames and takes stay in a temporary folder.
 
 ```bash
 npm run dev                                     # keep it running - http://localhost:5173
 W=$(mktemp -d) && cp demo/* "$W" && cd "$W"
 npm init -y && npm pkg set type=module && npm install playwright-core ffmpeg-static && npm approve-scripts ffmpeg-static
 cp <demo-designer skill>/scripts/demo-kit.mjs <demo-designer skill>/assets/cards.html . && mkdir out
-node storyboard.mjs                             # all scenes, about 3 minutes → out/walkthrough.mp4 and .srt
+node storyboard.mjs                             # all scenes, about 3 minutes → out/v1/walkthrough.mp4, .srt, timeline.json
 node storyboard.mjs advisor                     # one scene again, the others from out/
 node storyboard.mjs --from guides               # a scene and everything after it
+VERSION=v2 node storyboard.mjs                  # the next version, next to the last one
 ```
+
+`timeline.json` holds each scene's start in the joined video - the time marks for a talk track.
 
 What makes a prototype record well - a fresh load per scene, texts scoped to the device because the panel repeats them, scrolling inside the app's viewport, captions at the top - is in the storyboard's comments and in the [Prototype Pilot's delivery guide](https://github.com/svierk/salesforce-skills/blob/main/plugins/prototype-pilot/skills/salesforce-prototype-pilot/references/delivery.md#demo-video).
