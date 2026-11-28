@@ -39,7 +39,9 @@ export function Invite() {
 }
 
 export function Verify() {
-  const { setPhase } = useStore();
+  const { setPhase, device } = useStore();
+  // a browser signs in with a passkey, a phone or tablet with Face ID
+  const bio = device === 'web' ? 'a passkey' : 'Face ID';
   const [digits, setDigits] = useState('');
   const [faceId, setFaceId] = useState<'idle' | 'scanning' | 'done'>('idle');
   const code = '042250';
@@ -88,11 +90,21 @@ export function Verify() {
       <div className={`face-card ${complete ? '' : 'disabled'}`}>
         <div className="step">Step 2 of 2</div>
         <div className={`face-icon ${faceId}`}>
-          <Icon name={faceId === 'done' ? 'check' : 'face'} size={44} />
+          <Icon name={faceId === 'done' ? 'check' : device === 'web' ? 'key' : 'face'} size={44} />
         </div>
-        <p>Turn on Face ID to open the app with a glance - no password needed.</p>
+        <p>
+          {device === 'web'
+            ? 'Create a passkey to sign in next time with your fingerprint or face - no password needed.'
+            : 'Turn on Face ID to open the app with a glance - no password needed.'}
+        </p>
         <button className="btn primary" disabled={!complete || faceId !== 'idle'} onClick={startFace}>
-          {faceId === 'idle' ? 'Turn on Face ID' : faceId === 'scanning' ? 'Checking …' : 'Turned on'}
+          {faceId === 'idle'
+            ? device === 'web'
+              ? `Create ${bio}`
+              : `Turn on ${bio}`
+            : faceId === 'scanning'
+              ? 'Checking …'
+              : 'Turned on'}
         </button>
       </div>
     </div>

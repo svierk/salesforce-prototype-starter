@@ -6,13 +6,28 @@ import { articles, CATEGORIES } from '../data/knowledge';
 import { useStore } from '../store';
 
 export function Guides() {
-  const { view } = useStore();
+  const { view, device } = useStore();
   const articleId = view.tab === 'guides' ? view.articleId : undefined;
+  // tablet and web: the list beside the open article
+  if (device !== 'phone') {
+    const id = articleId ?? articles[0].Id;
+    return (
+      <div className="split">
+        <div className="split-list">
+          <GuideIndex />
+        </div>
+        <div className="split-detail fade-in" key={id}>
+          <Article id={id} />
+        </div>
+      </div>
+    );
+  }
   return articleId ? <Article id={articleId} /> : <GuideIndex />;
 }
 
 function GuideIndex() {
-  const { go } = useStore();
+  const { go, view, device } = useStore();
+  const activeId = device === 'phone' ? undefined : (view.tab === 'guides' && view.articleId) || articles[0].Id;
   const [q, setQ] = useState('');
   const [cat, setCat] = useState<string | null>(null);
 
@@ -60,7 +75,11 @@ function GuideIndex() {
 
         <div className="card list">
           {hits.map((a) => (
-            <button className="row link" key={a.Id} onClick={() => go({ tab: 'guides', articleId: a.Id })}>
+            <button
+              className={`row link ${a.Id === activeId ? 'active' : ''}`}
+              key={a.Id}
+              onClick={() => go({ tab: 'guides', articleId: a.Id })}
+            >
               <span className="row-icon">
                 <Icon name={a.icon} size={20} />
               </span>
@@ -90,12 +109,12 @@ function GuideIndex() {
 }
 
 function Article({ id }: { id: string }) {
-  const { go } = useStore();
+  const { go, device } = useStore();
   const a = articles.find((x) => x.Id === id) ?? articles[0];
   const next = articles[articles.indexOf(a) + 1];
   return (
     <div className="screen guides article">
-      <TopBar title={a.Category} onBack={() => go({ tab: 'guides' })} />
+      <TopBar title={a.Category} onBack={device === 'phone' ? () => go({ tab: 'guides' }) : undefined} />
       {a.image && <img className="art-img" src={a.image} alt={a.Title} />}
       <div className="pad">
         <div className="art-head">

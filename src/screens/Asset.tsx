@@ -39,7 +39,7 @@ function Config() {
   const { go } = useStore();
   const [angle, setAngle] = useState<Angle>('front34');
   return (
-    <div className="pad">
+    <div className="pad config-pad">
       <div className="stage">
         <div className="stage-imgs">
           {ANGLES.map((a) => (
@@ -118,9 +118,12 @@ function Config() {
 }
 
 function Specs() {
+  const { device } = useStore();
   const [open, setOpen] = useState<string>(specs[0].title);
+  // tablet and web have room for every group at once
+  const isOpen = (title: string) => device !== 'phone' || open === title;
   return (
-    <div className="pad">
+    <div className="pad specs-pad">
       <div className="stats">
         {headlineStats.map(([value, label]) => (
           <div className="stat" key={label}>
@@ -130,24 +133,30 @@ function Specs() {
         ))}
       </div>
 
-      {specs.map((g) => (
-        <div className={`card accordion ${open === g.title ? 'open' : ''}`} key={g.title}>
-          <button className="acc-head" onClick={() => setOpen(open === g.title ? '' : g.title)}>
-            <span>{g.title}</span>
-            <Icon name="chevron" size={18} />
-          </button>
-          {open === g.title && (
-            <dl className="spec-table">
-              {g.rows.map(([k, val]) => (
-                <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{val}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-        </div>
-      ))}
+      <div className="spec-groups">
+        {specs.map((g) => (
+          <div className={`card accordion ${isOpen(g.title) ? 'open' : ''}`} key={g.title}>
+            <button
+              className="acc-head"
+              disabled={device !== 'phone'}
+              onClick={() => setOpen(open === g.title ? '' : g.title)}
+            >
+              <span>{g.title}</span>
+              {device === 'phone' && <Icon name="chevron" size={18} />}
+            </button>
+            {isOpen(g.title) && (
+              <dl className="spec-table">
+                {g.rows.map(([k, val]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{val}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+        ))}
+      </div>
       <p className="fine">Sample values. Values marked * are estimates.</p>
     </div>
   );
@@ -156,7 +165,7 @@ function Specs() {
 function Gallery() {
   const [zoom, setZoom] = useState<number | null>(null);
   return (
-    <div className="pad">
+    <div className="pad gallery-pad">
       <div className="gallery">
         {gallery.map((g, i) => (
           <button key={g.Id} className={`g-card ${i % 5 === 0 ? 'wide' : ''}`} onClick={() => setZoom(i)}>

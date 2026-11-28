@@ -121,6 +121,24 @@ const paths: Record<string, ReactNode> = {
       <circle cx="12" cy="9" r="2.5" />
     </>
   ),
+  smartphone: (
+    <>
+      <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
+      <path d="M11 18.5h2" />
+    </>
+  ),
+  tablet: (
+    <>
+      <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+      <path d="M18.5 11v2" />
+    </>
+  ),
+  browser: (
+    <>
+      <rect x="2.5" y="4" width="19" height="16" rx="2.5" />
+      <path d="M2.5 9h19M6 6.5h.01M8.5 6.5h.01" />
+    </>
+  ),
   sparkle: <path d="M12 3v6M12 15v6M3 12h6M15 12h6M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3" />,
   cube: (
     <>

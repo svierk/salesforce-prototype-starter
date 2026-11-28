@@ -1,3 +1,5 @@
+import type { Device } from '../store';
+
 /**
  * Everything brand-specific in one place. Swap these values, the tokens in
  * theme.css, the logo in Logo.tsx and the images in public/images to rebrand.
@@ -11,7 +13,15 @@ export const brand = {
   limitedTo: 250,
   serial: '042',
   /** Public product page, e.g. the configurator - opened from the asset screen. */
-  productUrl: 'https://example.com/aero'
+  productUrl: 'https://example.com/aero',
+  /**
+   * Devices the prototype shows, in the order of the switch; the first one opens
+   * by default. Keep only what the customer will use: ['phone'] for a mobile app,
+   * ['web'] for a website or portal, all three to compare form factors.
+   */
+  devices: ['phone', 'tablet', 'web'] as Device[],
+  /** Address shown in the browser bar of the web view. */
+  webHost: 'my.meridian-aero.example'
 };
 
 const img = (file: string) => `${import.meta.env.BASE_URL}images/${file}`;

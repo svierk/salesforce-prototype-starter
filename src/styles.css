@@ -99,25 +99,10 @@ p {
   gap: 48px;
   padding-top: 16px;
 }
-/* zoom (not transform: scale) so the layout boxes shrink with the stage */
-@media (max-height: 1000px) and (min-width: 601px) {
-  .desk-main {
-    zoom: 0.86;
-  }
-}
-@media (max-height: 860px) and (min-width: 601px) {
-  .desk-main {
-    zoom: 0.74;
-  }
-}
-@media (max-height: 740px) and (min-width: 601px) {
-  .desk-main {
-    zoom: 0.64;
-  }
-}
+/* the stage is fitted to the window with zoom in App.tsx (useStageZoom) */
 
-/* ---------- phone ---------- */
-.phone {
+/* ---------- device frame (phone by default) ---------- */
+.device {
   position: relative;
   width: 393px;
   height: 852px;
@@ -1771,6 +1756,539 @@ p {
   color: var(--muted);
 }
 
+.hero-overlay .hero-meta,
+.hero-overlay .eyebrow,
+.hero-overlay h1 {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+}
+
+/* ---------- device frame: tablet and web ---------- */
+.device-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.device.wide .viewport {
+  flex: 1;
+  min-width: 0;
+}
+.device.tablet {
+  width: 1194px;
+  height: 834px;
+  border-radius: 38px;
+  box-shadow:
+    0 0 0 14px #1a1a1c,
+    0 0 0 15px #3a3a3e,
+    0 40px 120px rgba(0, 0, 0, 0.7);
+}
+.device.tablet .statusbar {
+  height: 30px;
+  padding: 0 30px;
+  font-size: 13px;
+}
+.device.tablet .device-body {
+  flex-direction: row;
+}
+.device.tablet .home-indicator {
+  width: 300px;
+  bottom: 6px;
+}
+.device.web {
+  width: 1280px;
+  height: 820px;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px #3a3a3e,
+    0 40px 120px rgba(0, 0, 0, 0.7);
+}
+.device.wide .toast {
+  top: 40px;
+  left: auto;
+  right: 28px;
+  width: 380px;
+}
+.device.web .toast {
+  top: 112px;
+}
+.device.tablet ~ .inspector {
+  height: 834px;
+}
+.device.web ~ .inspector {
+  height: 820px;
+}
+.device-switch {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #121214;
+}
+.device-switch button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.device-switch button.active {
+  background: #2a2a2e;
+  color: var(--text);
+}
+
+/* web: browser window */
+.browserbar {
+  height: 44px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+  background: #1c1c1f;
+  border-bottom: 1px solid #000;
+  color: var(--faint);
+}
+.browserbar .lights {
+  display: flex;
+  gap: 8px;
+}
+.browserbar .lights i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.browserbar .lights i:nth-child(2) {
+  background: #febc2e;
+}
+.browserbar .lights i:nth-child(3) {
+  background: #28c840;
+}
+.browserbar .nav-arrows {
+  display: flex;
+  gap: 10px;
+}
+.browserbar .address {
+  flex: 1;
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  border-radius: 8px;
+  background: #2a2a2e;
+  font-size: 12.5px;
+  color: var(--text);
+}
+.browserbar .address .path {
+  margin-left: -6px;
+  color: var(--muted);
+}
+.webnav {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 64px;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--line);
+  background: #0d0d0e;
+}
+.web-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.web-brand span {
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-stretch: var(--display-stretch);
+}
+.web-links {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.web-links button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.web-links button:hover {
+  color: var(--text);
+}
+.web-links button.active {
+  background: var(--card-2);
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.web-contact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 14px 4px 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+}
+.web-profile {
+  display: flex;
+  border-radius: 50%;
+}
+.web-profile.active {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.device.web .viewport > .fade-in > .screen:not(.onboarding),
+.device.web .viewport > .fade-in > .split {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.device.web .split {
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+
+/* tablet: sidebar */
+.sidebar {
+  width: 248px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 14px 26px;
+  border-right: 1px solid var(--line);
+  background: #0d0d0e;
+}
+.side-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 12px 26px;
+}
+.side-brand span {
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-stretch: var(--display-stretch);
+  color: var(--muted);
+}
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.side-nav button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.side-nav button:hover {
+  background: var(--card);
+}
+.side-nav button.active {
+  background: var(--card-2);
+  color: var(--text);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.side-nav button.active svg {
+  color: var(--accent-2);
+}
+.side-nav .badge {
+  margin-left: auto;
+}
+.side-contact,
+.side-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  text-align: left;
+}
+.side-contact {
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.side-contact > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.side-contact strong {
+  font-weight: 500;
+  font-size: 14px;
+}
+.side-profile {
+  font-size: 13px;
+  color: var(--muted);
+}
+.side-profile.active,
+.side-profile:hover {
+  color: var(--text);
+}
+
+/* tablet and web: list and detail side by side */
+.split {
+  display: flex;
+  height: 100%;
+}
+.split-list {
+  width: 380px;
+  flex: none;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  scrollbar-width: none;
+}
+.split-detail {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.split-detail > .screen {
+  min-height: 100%;
+}
+.split-detail > .chat {
+  height: 100%;
+}
+.split .row.link.active {
+  background: var(--card-2);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.wide .split-detail .art-img,
+.wide .split-detail .pad {
+  max-width: 720px;
+}
+.wide .split-detail .art-img {
+  height: 260px;
+}
+.wide .chat-head {
+  padding: 14px 20px;
+}
+.wide .messages {
+  padding: 20px 28px 8px;
+}
+.wide .bubble {
+  max-width: 62%;
+}
+.wide .quick,
+.wide .composer {
+  padding-left: 28px;
+  padding-right: 28px;
+}
+.wide .composer {
+  padding-bottom: 28px;
+}
+
+/* tablet and web: screens */
+.wide .screen {
+  padding-bottom: 32px;
+}
+.wide .topbar {
+  padding: 14px 20px 14px;
+}
+.wide .pad {
+  padding: 0 28px;
+}
+.wide .home {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-areas:
+    'hero journey'
+    'contact journey'
+    'tiles event';
+  gap: 16px;
+  padding: 22px 28px 32px;
+  align-content: start;
+}
+.wide .home > * {
+  margin: 0 !important;
+}
+.wide .home .app-head {
+  display: none;
+}
+.wide .home .hero {
+  grid-area: hero;
+  height: 360px;
+}
+.wide .home .hero-overlay h1 {
+  font-size: 34px;
+}
+.wide .home .journey-card {
+  grid-area: journey;
+}
+.wide .home .contact-card {
+  grid-area: contact;
+}
+.wide .home .tiles {
+  grid-area: tiles;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.wide .home .tile {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+.wide .home .event-card {
+  grid-area: event;
+}
+.wide .asset .segmented {
+  max-width: 460px;
+  margin: 0 28px 20px;
+}
+.wide .config-pad {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px 24px;
+}
+.wide .config-pad > .stage {
+  grid-column: 1;
+  grid-row: 1 / span 6;
+  position: sticky;
+  top: 0;
+}
+.wide .config-pad > .stage .stage-imgs {
+  height: 420px;
+}
+.wide .config-pad > * {
+  grid-column: 2;
+}
+.spec-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.wide .stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.wide .spec-groups {
+  display: block;
+  columns: 2;
+  column-gap: 16px;
+}
+.wide .spec-groups > .card {
+  break-inside: avoid;
+  margin-bottom: 16px;
+}
+.wide .acc-head:disabled {
+  cursor: default;
+}
+.wide .gallery {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.wide .lightbox > img {
+  max-height: 78%;
+}
+.wide .profile .pad,
+.wide .requests .pad {
+  max-width: 720px;
+}
+.wide .sheet-backdrop {
+  align-items: center;
+  justify-content: center;
+}
+.wide .sheet {
+  width: 480px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  padding-bottom: 24px;
+}
+.wide .sheet .grabber {
+  display: none;
+}
+
+/* tablet and web: onboarding with the photo beside the text */
+.wide .invite-bg {
+  inset: 0 auto 0 0;
+  width: 60%;
+  height: 100%;
+  object-position: 50% 70%;
+}
+.wide .invite::after {
+  background: linear-gradient(90deg, transparent 0%, transparent 42%, rgba(0, 0, 0, 0.85) 58%, #000 64%);
+}
+.wide .invite-top,
+.wide .invite-body {
+  margin-left: 60%;
+  padding: 0 56px 0 24px;
+}
+.wide .invite-top {
+  align-items: flex-start;
+  margin-top: 96px;
+}
+.wide .invite-body {
+  padding-bottom: 72px;
+}
+.wide .verify,
+.wide .welcome-inner {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.wide .verify {
+  padding-top: 64px;
+}
+.wide .welcome {
+  align-items: center;
+}
+.wide .welcome .btn.primary {
+  max-width: 520px;
+}
+.wide .welcome-img {
+  width: 100%;
+  margin: 10px 0;
+  height: 260px;
+  border-radius: 18px;
+}
+
+/* ---------- a real tablet or touch screen: the app alone, full screen ---------- */
+.stage-root.bare {
+  padding: 0;
+  display: block;
+  background: var(--bg);
+}
+.bare .desk-bar,
+.bare .inspector {
+  display: none;
+}
+.bare .desk-main {
+  display: block;
+  padding: 0;
+}
+.bare .device {
+  width: 100%;
+  height: 100dvh;
+  border-radius: 0;
+  box-shadow: none;
+}
+.bare .statusbar {
+  height: env(safe-area-inset-top, 0px);
+  visibility: hidden;
+}
+.bare .home-indicator,
+.bare .browserbar {
+  display: none;
+}
+
 /* ---------- real phones: the app alone, full screen ---------- */
 @media (max-width: 600px) {
   .stage-root {
@@ -1787,7 +2305,7 @@ p {
     padding: 0;
     zoom: 1;
   }
-  .phone {
+  .device {
     width: 100%;
     height: 100dvh;
     border-radius: 0;

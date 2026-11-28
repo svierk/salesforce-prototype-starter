@@ -5,8 +5,20 @@ import { advisor, type CaseRecord, type CaseStatus, type CaseType } from '../dat
 import { useStore } from '../store';
 
 export function Advisor() {
-  const { view } = useStore();
+  const { view, device } = useStore();
   const sub = view.tab === 'advisor' ? view.sub : undefined;
+  // tablet and web: the advisor's profile beside the chat, which is always open
+  if (device !== 'phone')
+    return (
+      <div className="split advisor-split">
+        <div className="split-list">
+          <Overview />
+        </div>
+        <div className="split-detail fade-in" key={sub === 'requests' ? 'requests' : 'chat'}>
+          {sub === 'requests' ? <Requests /> : <Chat />}
+        </div>
+      </div>
+    );
   if (sub === 'chat') return <Chat />;
   if (sub === 'requests') return <Requests />;
   return <Overview />;
@@ -178,7 +190,7 @@ function RequestSheet({ kind, onClose }: { kind: Exclude<Sheet, null>; onClose: 
 const QUICK = ['When will my car be built?', 'How do I charge at home?', 'Book a driver training'];
 
 function Chat() {
-  const { chat, typing, sendMessage, go, view } = useStore();
+  const { chat, typing, sendMessage, go, view, device } = useStore();
   const initialDraft = view.tab === 'advisor' ? (view.draft ?? '') : '';
   const [draft, setDraft] = useState(initialDraft);
   const endRef = useRef<HTMLDivElement>(null);
@@ -200,9 +212,11 @@ function Chat() {
   return (
     <div className="screen chat">
       <header className="chat-head">
-        <button className="icon-btn" onClick={() => go({ tab: 'advisor' })} aria-label="Back">
-          <Icon name="back" />
-        </button>
+        {device === 'phone' && (
+          <button className="icon-btn" onClick={() => go({ tab: 'advisor' })} aria-label="Back">
+            <Icon name="back" />
+          </button>
+        )}
         <Avatar name={advisor.Name} accent size={38} />
         <div>
           <strong>{advisor.Name}</strong>
@@ -289,10 +303,13 @@ function CaseCard({ c }: { c: CaseRecord }) {
 }
 
 function Requests() {
-  const { cases, go } = useStore();
+  const { cases, go, device } = useStore();
   return (
     <div className="screen requests">
-      <TopBar title="My requests" onBack={() => go({ tab: 'advisor' })} />
+      <TopBar
+        title="My requests"
+        onBack={() => go(device === 'phone' ? { tab: 'advisor' } : { tab: 'advisor', sub: 'chat' })}
+      />
       <div className="pad">
         <p className="muted small">
           Every request is taken in centrally by the concierge team and handed to your advisor on site when needed.

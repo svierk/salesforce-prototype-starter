@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { brand } from './brand/brand';
 import {
   advisor,
   advisorReply,
@@ -10,6 +11,8 @@ import {
 } from './data/records';
 
 export type Phase = 'invite' | 'verify' | 'welcome' | 'app';
+/** phone: iPhone; tablet: iPad in landscape; web: a desktop browser window. */
+export type Device = 'phone' | 'tablet' | 'web';
 export type Tab = 'home' | 'asset' | 'guides' | 'advisor';
 export type View =
   | { tab: 'home'; sub?: 'profile' }
@@ -18,6 +21,10 @@ export type View =
   | { tab: 'advisor'; sub?: 'chat' | 'requests'; draft?: string };
 
 type Store = {
+  device: Device;
+  /** The app fills a real tablet or touch screen: no frame, no desktop chrome. */
+  bare: boolean;
+  setDevice: (d: Device) => void;
   phase: Phase;
   view: View;
   chat: ChatMessage[];
@@ -52,7 +59,36 @@ export function fromHash(hash: string): { phase: Phase; view: View } {
   return { phase: 'invite', view: { tab: 'home' } };
 }
 
+/** A real phone or tablet in hand shows the app full screen, without the desktop stage. */
+function bareScreen() {
+  if (window.innerWidth <= 600) return 'phone';
+  if (window.matchMedia('(pointer: coarse)').matches && window.innerWidth <= 1400) return 'tablet';
+  return null;
+}
+
+/**
+ * ?device=tablet or ?device=web picks the device - for presenters and the
+ * screenshot script. Without it, the first of brand.devices opens.
+ */
+export function deviceFromUrl(search: string, devices: Device[], bare: Device | null): Device {
+  if (bare === 'phone') return 'phone';
+  if (bare === 'tablet') return devices.find((d) => d !== 'phone') ?? 'phone';
+  const d = new URLSearchParams(search).get('device') as Device | null;
+  return d && devices.includes(d) ? d : devices[0];
+}
+
 export function StoreProvider({ children }: { children: ReactNode }) {
+  const [bare] = useState(() => bareScreen() !== null);
+  const [device, setDeviceState] = useState<Device>(() =>
+    deviceFromUrl(window.location.search, brand.devices, bareScreen())
+  );
+  const setDevice = useCallback((d: Device) => {
+    setDeviceState(d);
+    const url = new URL(window.location.href);
+    if (d === brand.devices[0]) url.searchParams.delete('device');
+    else url.searchParams.set('device', d);
+    history.replaceState(null, '', url);
+  }, []);
   const [initial] = useState(() => fromHash(window.location.hash));
   const [phase, setPhase] = useState<Phase>(initial.phase);
   const [view, setView] = useState<View>(initial.view);
@@ -86,6 +122,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setView(v);
     if (v.tab === 'advisor' && v.sub === 'chat') setUnread(0);
   }, []);
+
+  // tablet and web show the chat beside the advisor's profile, so it counts as read
+  useEffect(() => {
+    if (device !== 'phone' && view.tab === 'advisor' && view.sub !== 'requests') setUnread(0);
+  }, [device, view]);
 
   const pushReply = (text: string) => {
     later(() => setTyping(true), 700);
@@ -156,6 +197,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(
     () => ({
+      device,
+      bare,
+      setDevice,
       phase,
       view,
       chat,
@@ -170,7 +214,23 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       showToast,
       reset
     }),
-    [phase, view, chat, typing, cases, unread, toast, go, sendMessage, createCase, showToast, reset]
+    [
+      device,
+      bare,
+      setDevice,
+      phase,
+      view,
+      chat,
+      typing,
+      cases,
+      unread,
+      toast,
+      go,
+      sendMessage,
+      createCase,
+      showToast,
+      reset
+    ]
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

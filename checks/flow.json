@@ -1,0 +1,20 @@
+[
+  { "click": "Accept invitation", "after": 2600 },
+  { "expect": "Code confirmed" },
+  { "click": ["Turn on Face ID", "Create a passkey"], "after": 3000 },
+  { "click": "Get started", "after": 900 },
+  { "expect": "days until your handover" },
+  { "shot": "home" },
+  { "goto": "guides" },
+  { "type": { "selector": ".search input", "text": "charg" }, "after": 500 },
+  { "click": "Charging the battery", "after": 900 },
+  { "expect": "wallbox" },
+  { "goto": "advisor" },
+  { "click": "Book an appointment", "after": 700 },
+  { "click": "Driver training", "after": 300 },
+  { "click": "Send to Jordan", "after": 900 },
+  { "expect": "sent to your advisor" },
+  { "type": { "selector": ".composer input", "text": "How do I charge at home?", "submit": true }, "after": 4800 },
+  { "expect": "90 minutes" },
+  { "shot": "chat" }
+]
