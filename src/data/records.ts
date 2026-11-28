@@ -3,7 +3,7 @@
  *
  * Each object mirrors what the app would read through the Salesforce REST or
  * GraphQL API. Field names follow the standard objects where one exists
- * (Account, Asset, Case, ServiceAppointment, MessagingSession) and use
+ * (Account, Asset, Case, CampaignMember, MessagingSession) and use
  * custom fields (__c) where a real project would add them. Swapping this
  * module for API calls is the only change needed to go live.
  *
@@ -147,13 +147,20 @@ export const initialCases: CaseRecord[] = [
 ];
 
 /* ---------- Upcoming event ---------- */
+/** The customer's invitation to an event: CampaignMember of an event Campaign - core CRM, no add-on licence. */
 export const nextEvent = {
-  attributes: { type: 'ServiceAppointment' },
-  Id: '08pPr0000EVT01',
-  Subject: 'Private preview at the Meridian design studio',
-  SchedStartTime: '2026-12-12T18:30:00',
-  Address: 'Meridian Design Studio, Munich',
-  Status: 'Confirmed'
+  attributes: { type: 'CampaignMember' },
+  Id: '00vPr0000EVT042',
+  ContactId: '003Pr00000AM042',
+  Status: 'Accepted',
+  Campaign: {
+    Id: '701Pr0000PRV001',
+    Name: 'Private preview at the Meridian design studio',
+    Type: 'Event',
+    StartDate: '2026-12-12',
+    EventStart__c: '2026-12-12T18:30:00',
+    Location__c: 'Meridian Design Studio, Munich'
+  }
 };
 
 /* ---------- Chat (MessagingSession / ConversationEntry) ---------- */

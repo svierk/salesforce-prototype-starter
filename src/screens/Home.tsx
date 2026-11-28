@@ -98,11 +98,11 @@ export function Home() {
 
       <section className="card event-card">
         <div className="eyebrow">Next appointment</div>
-        <h3>{nextEvent.Subject}</h3>
+        <h3>{nextEvent.Campaign.Name}</h3>
         <div className="muted small">
           <Icon name="calendar" size={14} /> 12 December 2026, 6:30 pm
           <br />
-          <Icon name="pin" size={14} /> {nextEvent.Address}
+          <Icon name="pin" size={14} /> {nextEvent.Campaign.Location__c}
         </div>
         <span className="pill">{nextEvent.Status}</span>
       </section>

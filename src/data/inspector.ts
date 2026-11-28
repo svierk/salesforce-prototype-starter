@@ -76,8 +76,9 @@ export function blocksFor({ phase, view, cases, chat }: State): Block[] {
         },
         {
           label: 'Next appointment',
-          api: 'ServiceAppointment',
-          query: "SELECT … FROM ServiceAppointment WHERE ParentRecordId = :accountId AND Status = 'Confirmed'",
+          api: 'CampaignMember · Campaign',
+          query:
+            "SELECT Status, Campaign.Name, Campaign.EventStart__c, Campaign.Location__c\nFROM CampaignMember WHERE ContactId = :personContactId\nAND Campaign.Type = 'Event' AND Campaign.IsActive = true",
           data: nextEvent
         }
       ];
