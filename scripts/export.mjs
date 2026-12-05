@@ -9,7 +9,7 @@
 // reads the embedded files from window.__PROTO_ASSETS__.
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, extname, join, relative, resolve, sep } from 'node:path';
+import { dirname, extname, join, posix, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const MIME = {
@@ -40,10 +40,16 @@ export const normalise = (ref) => ref.replace(/^(\.\.?\/)+|^\//g, '').replace(/[
 
 const dataUri = (file) => `data:${MIME[extname(file).toLowerCase()]};base64,${readFileSync(file).toString('base64')}`;
 
-/** Inline CSS, with its url() references to known files replaced by data URIs. */
-export function inlineCss(css, lookup) {
+/**
+ * Inline CSS, with its url() references to known files replaced by data URIs.
+ * Relative references resolve against the stylesheet's folder (base), e.g. a
+ * bundled "./font.woff2" in assets/index.css is assets/font.woff2.
+ */
+export function inlineCss(css, lookup, base = '') {
   return css.replace(/url\((['"]?)([^'")]+)\1\)/g, (all, q, ref) => {
-    const uri = ref.startsWith('data:') ? null : lookup(normalise(ref));
+    if (ref.startsWith('data:')) return all;
+    const relativeToCss = ref.startsWith('/') ? null : posix.join(base, ref.replace(/[?#].*$/, ''));
+    const uri = (relativeToCss && lookup(relativeToCss)) || lookup(normalise(ref));
     return uri ? `url(${q}${uri}${q})` : all;
   });
 }
@@ -60,7 +66,8 @@ export function buildHtml(html, { readAsset, embedded, lookup }) {
         return uri ? a + uri + b : all;
       })
       .replace(/\s*<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/g, (_, ref) => {
-        return `\n<style>${inlineCss(readAsset(normalise(ref)), lookup)}</style>`;
+        const path = normalise(ref);
+        return `\n<style>${inlineCss(readAsset(path), lookup, posix.dirname(path))}</style>`;
       })
       .replace(/\s*<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/g, (_, ref) => {
         const js = readAsset(normalise(ref)).replace(/<\/script/gi, '<\\/script');
